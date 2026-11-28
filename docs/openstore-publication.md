@@ -1,5 +1,28 @@
 # Pubblicazioni Rambutan su OpenStore
 
+## Versione 0.1.12 amd64
+
+Dal **29 novembre 2026** la 0.1.12 è disponibile su OpenStore per **ARM64 e
+amd64**. La scheda pubblica mostra entrambe le architetture e il menu Download
+offre `v0.1.12 (arm64)` e `v0.1.12 (amd64)`. Descrizione e changelog riportano
+la disponibilità amd64 e distinguono i test nel container da quelli sul Fairphone.
+
+- Click amd64: `artifacts/click/rambutan.milattanzio_0.1.12_amd64.click`.
+- Dimensione: 215476250 byte.
+- SHA-256: `7754231ebfc452d960b8388096c8f5f3e88f939a6dc1573545c88d09c8c79026`.
+- [Sorgenti e compilazione amd64](https://github.com/MiLattanzio/UTRambutan/commit/48f9594bd02ac43235c280d9e0c2dbdabc2f56f6).
+- Prova visiva: `artifacts/publication/openstore-0.1.12-amd64-published.jpg`.
+
+Gli 82 test mirati e i test C++ del browser sono passati. Nel container ufficiale
+Ubuntu Touch amd64 sono stati verificati architettura dei 32 ELF, dipendenze,
+avvio e rendering AXAML dell'app, strumenti nativi e browser Qt 5 con pagina di
+prova. Non è stata effettuata una prova su hardware Ubuntu Touch x86-64 fisico.
+Dettagli: [amd64-build.md](amd64-build.md).
+
+Il pacchetto ARM64, le funzionalità applicative e i tre screenshot esistenti
+rimangono invariati. OpenStore ha accettato il Click amd64 nonostante il limite
+già noto del vecchio validatore locale sulla policy `ubuntu/2404.2`.
+
 ## Versione 0.1.12
 
 La **0.1.12 ARM64** è pubblicata e disponibile nella
