@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fetch pinned ARM64 sidecars, verify bytes before extracting into the Click."""
+"""Fetch pinned sidecars for one Click architecture and verify before extracting."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -8,12 +9,15 @@ import tarfile
 import urllib.request
 import zipfile
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("architecture", nargs="?", choices=("arm64", "amd64"), default="arm64")
+architecture = parser.parse_args().architecture
 root = Path(__file__).resolve().parents[1]
 downloads = root / "artifacts/downloads"
-output = root / "artifacts/native-tools"
+output = root / "artifacts/native-tools" / architecture
 downloads.mkdir(parents=True, exist_ok=True)
 output.mkdir(parents=True, exist_ok=True)
-pins = json.loads((root / "packaging/native-tools.json").read_text())
+pins = json.loads((root / "packaging/native-tools.json").read_text())[architecture]
 for name, pin in pins.items():
     archive = downloads / pin["archive"]
     if not archive.exists():

@@ -1,17 +1,36 @@
 {
-  "ffmpeg": {
-    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/ffmpeg-n9.0.2-39-g7adfbe40dc-linuxarm64-lgpl-shared-9.0.tar.xz",
-    "sha256": "4ef690828b307aaf9df28cc05744ca41f8107841a06566db1544380f3d3a5499",
-    "archive": "ffmpeg-arm64.tar.xz"
+  "arm64": {
+    "ffmpeg": {
+      "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/ffmpeg-n9.0.2-39-g7adfbe40dc-linuxarm64-lgpl-shared-9.0.tar.xz",
+      "sha256": "4ef690828b307aaf9df28cc05744ca41f8107841a06566db1544380f3d3a5499",
+      "archive": "ffmpeg-arm64.tar.xz"
+    },
+    "yt-dlp": {
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp_linux_aarch64",
+      "sha256": "e87e9533e89fe5889abaa21f5114dfe7756d6aa6219b83551add04d48b18e483",
+      "archive": "yt-dlp_linux_aarch64"
+    },
+    "deno": {
+      "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip",
+      "sha256": "d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905",
+      "archive": "deno-arm64.zip"
+    }
   },
-  "yt-dlp": {
-    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp_linux_aarch64",
-    "sha256": "e87e9533e89fe5889abaa21f5114dfe7756d6aa6219b83551add04d48b18e483",
-    "archive": "yt-dlp_linux_aarch64"
-  },
-  "deno": {
-    "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip",
-    "sha256": "d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905",
-    "archive": "deno-arm64.zip"
+  "amd64": {
+    "ffmpeg": {
+      "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/ffmpeg-n9.0.2-39-g7adfbe40dc-linux64-lgpl-shared-9.0.tar.xz",
+      "sha256": "5a58e2dffad4835ee3418939f2676d6898489f8e047299f5f62ee0da3f8dd5dc",
+      "archive": "ffmpeg-amd64.tar.xz"
+    },
+    "yt-dlp": {
+      "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp_linux",
+      "sha256": "767ba9dce7052aa196f8b12652f433d76de128ba168966fa84b6394d5e6c6795",
+      "archive": "yt-dlp_linux"
+    },
+    "deno": {
+      "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip",
+      "sha256": "e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609",
+      "archive": "deno-amd64.zip"
+    }
   }
 }

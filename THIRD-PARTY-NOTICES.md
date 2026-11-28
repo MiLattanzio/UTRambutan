@@ -28,7 +28,7 @@ their own licenses. Each component's notice is reproduced here or in the
 
 ## Ubuntu Touch distribution
 
-The Click includes these pinned ARM64 tools; their URLs and SHA-256 hashes are in
+The Click includes these pinned ARM64 or amd64 tools; their URLs and SHA-256 hashes are in
 `packaging/native-tools.json`. They are replaced by an app update, not self-updated
 inside the read-only installation. No system libraries are replaced.
 

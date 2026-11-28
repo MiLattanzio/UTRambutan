@@ -1,6 +1,6 @@
 # Rambutan per Ubuntu Touch
 
-Port autonomo di Rambutan Music Player per Ubuntu Touch 24.04 ARM64. Il codice
+Port autonomo di Rambutan Music Player per Ubuntu Touch 24.04 ARM64 e amd64. Il codice
 deriva da Rambutan 0.1.0-beta.11; la provenienza è in [UPSTREAM.md](UPSTREAM.md).
 Non occorrono né la cartella originale `Rambutan` né i sorgenti di UTDotNet.
 
@@ -45,30 +45,35 @@ Sul desktop il primo avvio prepara le dipendenze audio; nel Click sono già incl
 La modalità demo originale rimane disponibile con `RAMBUTAN_DEMO=anonymous`:
 usa le fixture copiate in `tests/Rambutan.InnerTube.Tests/Fixtures`.
 
-## Click ARM64
+## Click ARM64 e amd64
 
 Occorrono Docker, Python 3, `desktop-file-validate` e l'immagine
-`clickable/amd64-ut24.04-2.x-arm64:latest`. L'immagine effettivamente usata viene
-registrata con il suo digest in `artifacts/click/build-image.txt`.
+`clickable/amd64-ut24.04-2.x-<arch>:latest`, con `<arch>` uguale ad `arm64` o
+`amd64`. L'immagine effettivamente usata viene registrata con il suo digest in
+`artifacts/click/<arch>/build-image.txt`.
 
 ```bash
-scripts/build-click.sh
+scripts/build-click.sh arm64
 scripts/install-click.sh SERIAL_ADB
+# Per un dispositivo Ubuntu Touch x86-64:
+scripts/build-click.sh amd64
+scripts/install-click.sh SERIAL_ADB amd64
 ```
 
-Il primo comando pubblica `linux-arm64` self-contained, **senza trimming, AOT o
-single-file**, verifica gli SHA-256 delle dipendenze native e costruisce:
+Senza argomento gli script usano `arm64`. La compilazione pubblica `linux-arm64`
+o `linux-x64` self-contained, **senza trimming, AOT o single-file**, verifica gli
+SHA-256 delle dipendenze native e l'architettura di ogni file ELF, poi costruisce:
 
-`artifacts/click/rambutan.milattanzio_0.1.12_arm64.click`
+`artifacts/click/rambutan.milattanzio_0.1.12_<arch>.click`
 
 FFmpeg 9.0.2, yt-dlp 2026.10.26 e Deno 2.9.8 sono inclusi; versioni, URL e hash
 sono in `packaging/native-tools.json`. Sul telefono non si installano SDK o
 librerie nella rootfs. Gli strumenti inclusi non si autoaggiornano: vengono
 aggiornati con il Click. Il componente di accesso viene compilato con
-`scripts/build-browser.sh` nell'immagine `utrambutan-browser-qt5-build:ut24.04`,
+`scripts/build-browser.sh <arch>` nell'immagine `utrambutan-browser-qt5-build:<arch>-ut24.04`,
 preparata automaticamente dal Dockerfile in `tools/Rambutan.Browser`.
 Usa Qt WebEngine 5.15 fornito dal sistema Ubuntu Touch; non incorpora un'altra copia
-del motore. Le versioni Qt del build sono in `artifacts/native-browser/qt-versions.txt`.
+del motore. Le versioni Qt del build sono in `artifacts/native-browser/<arch>/qt-versions.txt`.
 Il selettore file usa un secondo componente Qt 5 con `Lomiri.Content`, senza
 avviare WebEngine. L'app richiede i gruppi AppArmor standard `networking`,
 `audio`, `webview` e `content_exchange`,
@@ -123,7 +128,9 @@ il compositor o altre applicazioni; non è attiva nel launcher Click.
 
 Le prove effettuate e le evidenze locali sono descritte in
 [docs/device-validation.md](docs/device-validation.md). La verifica riguarda il
-Fairphone 5 connesso, non tutti i dispositivi Ubuntu Touch.
+Fairphone 5 connesso, non tutti i dispositivi Ubuntu Touch. La build amd64 è stata
+verificata nel container ufficiale Ubuntu Touch 24.04, senza un dispositivo
+Ubuntu Touch x86-64 fisico; dettagli in [docs/amd64-build.md](docs/amd64-build.md).
 La correzione dell'avvio audio HTTP 403 nella versione 0.1.2 è descritta in
 [docs/audio-start-fix.md](docs/audio-start-fix.md).
 La versione 0.1.3 rispetta il volume multimediale di Ubuntu Touch all'avvio e al
